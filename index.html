@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>ZoomFones — Fast Phone, Tablet &amp; Laptop Repairs in Sydney</title>
+<link rel="icon" href="assets/img/logos/favicon-32.png">
+<style>
+@font-face{font-family:"DM Serif Display";src:url(assets/fonts/preview/dm-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(assets/fonts/preview/eb-garamond.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(assets/fonts/preview/fira-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(assets/fonts/preview/fira-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{
+  --page:#FFFFFF; --ink:#000; --text:#262626; --muted:#666; --rule:#E2E2E2; --accent:#D43008; --accent-ink:#A82405;
+  --gut:clamp(20px,4.2vw,64px); --max:1320px;
+  --display:"DM Serif Display",Georgia,serif; --serif:"EB Garamond",Georgia,serif; --ui:"Fira Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--text);font:400 16px/1.5 var(--ui);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(2.75rem,6.2vw,5.5rem);line-height:1.02;letter-spacing:-0.012em}
+h2{font-size:clamp(2.1rem,4.2vw,3.5rem);line-height:1.05;letter-spacing:-0.01em}
+h3{font-size:clamp(1.5rem,2.2vw,1.9rem);line-height:1.12}
+p{margin:0}
+.prose{font:400 clamp(1.25rem,1.7vw,1.5rem)/1.45 var(--serif);color:var(--text)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.sec{padding:clamp(64px,9vw,128px) 0}
+.muted{color:var(--muted)}
+/* Svelte-style action: uppercase sans, accent colour, arrow */
+.go{display:inline-flex;align-items:center;gap:.5em;font:500 clamp(.95rem,1.2vw,1.1rem)/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--accent);padding:12px 0}
+.go::after{content:"→";font-size:1.15em;transition:transform .15s}
+.go:hover{color:var(--accent-ink)}
+.go:hover::after{transform:translateX(4px)}
+.gos{display:flex;flex-wrap:wrap;gap:6px clamp(20px,3vw,40px);margin-top:clamp(18px,2.4vw,30px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* strip + nav (Everlane) */
+.strip{background:var(--accent);color:#fff;text-align:center;font:400 13px/1.3 var(--ui);letter-spacing:.07em;text-transform:uppercase;padding:11px var(--gut)}
+.strip a{text-underline-offset:3px;margin-left:10px;white-space:nowrap}
+.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule)}
+.nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;min-height:58px;padding:0 clamp(16px,2vw,28px);font:400 13px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase}
+.nav a{text-decoration:none;padding:8px 0;white-space:nowrap}
+.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav .l{display:flex;gap:clamp(14px,2vw,30px)}
+.nav .r{display:flex;gap:clamp(14px,2vw,30px);justify-content:flex-end}
+.nav .logo{display:flex;align-items:center;gap:10px;font:400 20px/1 var(--ui);letter-spacing:.3em;margin-right:-.3em}
+.nav .logo:hover{text-decoration:none}
+.nav .quote{color:var(--accent);font-weight:500}
+.menu{display:none}
+.menu summary{list-style:none;cursor:pointer;padding:8px 0}
+.menu summary::-webkit-details-marker{display:none}
+.menu-list{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--rule);padding:6px 20px 20px;display:flex;flex-direction:column}
+.menu-list a{padding:15px 0;border-bottom:1px solid var(--rule);font-size:15px}
+
+/* hero (Svelte) */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#F3F5F8 0%,#E6EAF0 62%,#F5F6F8 100%)}
+.hero-in{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:clamp(72px,11vw,168px) var(--gut) clamp(84px,12vw,190px)}
+.hero h1{max-width:min(10.5em,46vw)}
+.hero-art{position:absolute;right:-6vw;top:50%;width:min(56vw,860px);transform:translateY(-47%);mix-blend-mode:multiply;pointer-events:none}
+
+/* quote in 4 steps */
+.q4{padding:clamp(48px,6vw,88px) 0 clamp(40px,5vw,72px);border-bottom:1px solid var(--rule);scroll-margin-top:60px}
+.q4-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;margin:0;padding:0 0 8px;font:400 13px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.steps b{display:inline-block;margin-right:6px;font-weight:500}
+.steps .on{color:var(--accent);font-weight:500}
+.steps .price{color:var(--ink)}
+.q4-ask{margin-top:clamp(28px,4vw,48px);font-size:clamp(1.4rem,2vw,1.75rem)}
+.q4-grid{display:grid;grid-template-columns:repeat(7,1fr);margin-top:18px;border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
+.q4-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:clamp(150px,15vw,200px);padding:20px 8px;text-decoration:none;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font:400 clamp(1.15rem,1.5vw,1.4rem)/1.1 var(--display);color:var(--ink);transition:background-color .15s,color .15s}
+.q4-grid svg{stroke-width:.9}
+.q4-grid a:hover{background:#F3F5F8;color:var(--accent)}
+.q4-grid a:active{background:#E6EAF0}
+.q4-note{margin-top:18px;font:400 1.15rem/1.4 var(--serif);color:var(--muted)}
+
+/* statement (Svelte "/svelt/" block + Everlane sentence) */
+.say{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,96px);align-items:start}
+.say .big{font:400 clamp(3.5rem,7vw,6rem)/.9 var(--serif);color:var(--accent);letter-spacing:-0.02em}
+.say .tag{display:inline-block;margin-left:14px;vertical-align:middle;background:var(--ink);color:#fff;font:500 12px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border-radius:3px}
+.say .prose{margin-top:22px;max-width:32em}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.facts li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:15px;color:var(--muted)}
+.facts b{font:400 1.9rem/1 var(--display);color:var(--ink)}
+
+/* edge-to-edge photo tiles (Everlane) */
+.tiles{display:grid;grid-template-columns:1fr 1fr}
+.tile{position:relative;min-height:clamp(480px,62vw,820px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72) 100%)}
+.tile .cap{padding:clamp(22px,3vw,44px)}
+.tile h2{color:#fff;font-size:clamp(1.9rem,3.3vw,2.9rem)}
+.tile p{margin-top:10px;font:400 clamp(1.1rem,1.4vw,1.3rem)/1.4 var(--serif);max-width:26em;color:rgba(255,255,255,.92)}
+.tile .go{color:#fff}
+.tile .go:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.tile small{display:block;margin-top:6px;font-size:13px;letter-spacing:.02em;color:rgba(255,255,255,.78)}
+.tile.wide{min-height:clamp(420px,46vw,680px)}
+
+/* services */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:end}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,3.5vw,56px);margin-top:clamp(36px,5vw,64px)}
+.svc{display:flex;flex-direction:column;border-top:1px solid var(--ink);padding:22px 0 clamp(36px,4vw,52px);text-decoration:none}
+.svc p{font:400 1.2rem/1.4 var(--serif);margin-top:8px;color:var(--text)}
+.svc .meta{margin-top:auto;padding-top:22px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.svc .meta b{font:400 2.4rem/1 var(--display);color:var(--ink)}
+.svc .meta b small{font:400 13px var(--ui);color:var(--muted);margin-right:6px}
+.svc .meta b.q{font-size:1.5rem}
+.svc:hover h3{color:var(--accent)}
+
+/* devices */
+.rail{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
+.rail a{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 6px 22px;text-decoration:none;font-size:13px;line-height:1.3;text-align:center;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 -4px -0px 0}
+.rail a:hover{color:var(--accent)}
+.rail svg{stroke-width:1}
+
+/* prices row */
+.px{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.px div{padding:20px 20px 4px 0}
+.px div+div{padding-left:24px;border-left:1px solid var(--rule)}
+.px b{display:block;font:400 clamp(2.4rem,4.4vw,3.6rem)/1 var(--display);color:var(--ink)}
+.px b small{font:400 13px var(--ui);color:var(--muted);margin-right:8px}
+.px span{display:block;margin-top:8px;font:400 1.15rem/1.35 var(--serif)}
+
+/* reviews */
+.revs{display:flex;gap:clamp(24px,3vw,48px);overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(32px,4vw,56px);padding-bottom:18px;scrollbar-width:thin}
+.revs blockquote{flex:0 0 min(430px,84vw);scroll-snap-align:start;margin:0;border-top:1px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;font:400 1.35rem/1.4 var(--serif);color:var(--text)}
+.revs footer{margin-top:auto;padding-top:18px;font:400 13px/1.4 var(--ui);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.revs footer b{color:var(--ink);font-weight:500}
+.rating{margin-top:14px;font:400 1.3rem var(--serif)}
+
+/* stores */
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,3.5vw,56px)}
+.stores article{border-top:1px solid var(--ink);padding-top:18px}
+.stores .status{font:500 12px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stores h3{margin:10px 0 8px}
+.stores p{font:400 1.2rem/1.4 var(--serif)}
+.stores .gos{margin-top:8px;gap:0 24px}
+.stores .go{font-size:.9rem}
+.maps{display:grid;grid-template-columns:1fr 1fr}
+.maps iframe{display:block;width:100%;height:360px;border:0;filter:grayscale(.2)}
+
+/* why + guide + faq */
+.why{background:#F3F5F8;display:grid;align-content:center;padding:clamp(36px,6vw,96px)}
+.why div+div{margin-top:clamp(28px,4vw,48px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--rule)}
+.why .prose{margin-top:8px}
+.guide{max-width:calc(46rem + 2*var(--gut))}
+.guide .prose+.prose{margin-top:1em}
+.guide h2{margin-bottom:28px}
+.faq{border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font:400 1.5rem/1.2 var(--display);color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.6rem/1 var(--ui);color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 48px 24px 0;font:400 1.25rem/1.45 var(--serif)}
+
+/* closing bar (Svelte) + footer */
+.end{background:var(--accent);color:#fff}
+.end .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+.end h2{color:#fff}
+.end .prose{color:#fff;margin-top:10px}
+.end .go{color:#fff;border-bottom:1px solid rgba(255,255,255,.6)}
+.end .go:hover{color:#fff;border-color:#fff}
+.foot{font:400 13px/1.6 var(--ui);color:var(--muted);padding:44px 0 32px}
+.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(20px,3vw,48px)}
+.foot b{display:block;color:var(--ink);font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-bottom:10px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--accent)}
+.foot ul{list-style:none;margin:0;padding:0}
+.legal{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule)}
+
+@media (max-width:980px){
+  .nav .l,.nav .r .x{display:none}.menu{display:block}
+  .nav-in{grid-template-columns:auto 1fr auto}
+  .nav .logo{font-size:16px;letter-spacing:.24em}
+  .say,.split{grid-template-columns:1fr}
+  .svcs{grid-template-columns:1fr 1fr}
+  .rail,.q4-grid{grid-template-columns:repeat(4,1fr)}
+  .hero-art{position:relative;right:auto;top:auto;transform:none;width:118%;max-width:none;margin:-6% -14% -12% -4%}
+  .hero-in{padding-bottom:0}.hero h1{max-width:none}
+}
+@media (max-width:680px){
+  .tiles,.stores,.maps,.px{grid-template-columns:1fr}
+  .stores article+article{margin-top:32px}
+  .px div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .svcs{grid-template-columns:1fr}
+  .rail{grid-template-columns:repeat(3,1fr)}.q4-grid{grid-template-columns:repeat(2,1fr)}.q4-grid a{min-height:132px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .tile{min-height:118vw}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<p class="strip">Drummoyne store opens 12 December 2026 at Birkenhead Point <a href="https://zoom-fones.com.au/drummoyne">See the new store →</a></p>
+
+<header class="nav">
+  <div class="nav-in">
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu-list">
+        <a href="https://zoom-fones.com.au/screen-repair">Repairs</a>
+        <a href="https://zoom-fones.com.au/iphone-repair">Devices</a>
+        <a href="https://zoom-fones.com.au/prices">Prices</a>
+        <a href="https://zoom-fones.com.au/leppington">Leppington</a><a href="https://zoom-fones.com.au/melrose-park">Melrose Park</a><a href="https://zoom-fones.com.au/drummoyne">Drummoyne</a>        <a href="https://zoom-fones.com.au/track-my-repair">Track my repair</a>
+        <a href="https://buy.zoom-fones.com.au/">Refurbished</a>
+      </div>
+    </details>
+    <nav class="l" aria-label="Main">
+      <a href="https://zoom-fones.com.au/screen-repair">Repairs</a>
+      <a href="https://zoom-fones.com.au/iphone-repair">Devices</a>
+      <a href="https://zoom-fones.com.au/prices">Prices</a>
+      <a href="https://zoom-fones.com.au/contact">Stores</a>
+    </nav>
+    <a href="https://zoom-fones.com.au/" class="logo" aria-label="ZoomFones home">ZOOMFONES</a>
+    <div class="r">
+      <a class="x" href="https://zoom-fones.com.au/track-my-repair">Track my repair</a>
+      <a class="x" href="https://buy.zoom-fones.com.au/">Refurbished</a>
+      <a class="quote" href="https://zoom-fones.com.au/book">Get a quote</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-in">
+    <h1>Fast 30-Minute Device Repairs in Sydney</h1>
+    <div class="gos">
+      <a href="#start" class="go">Get Instant Quote</a>
+      <a href="https://zoom-fones.com.au/track-my-repair" class="go">Track My Repair</a>
+    </div>
+  </div>
+  <img class="hero-art" src="assets/img/preview/temp-phones.webp" width="1000" height="1000" alt="iPhone Pro back housings in four colours" fetchpriority="high">
+</section>
+
+<section class="q4" id="start">
+  <div class="wrap">
+    <div class="q4-head">
+      <h2>Get a quote in 4 steps</h2>
+      <ol class="steps">
+        <li class="on"><b>1</b> Device</li>
+        <li><b>2</b> Model</li>
+        <li><b>3</b> Repair</li>
+        <li><b>4</b> Quality</li>
+        <li class="price"><b>→</b> Your price</li>
+      </ol>
+    </div>
+    <h3 class="q4-ask">Pick your device</h3>
+    <div class="q4-grid">
+              <a href="https://zoom-fones.com.au/book"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span>Phone</span></a>
+              <a href="https://zoom-fones.com.au/book"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><line x1="11" y1="18.5" x2="13" y2="18.5"/></svg><span>Tablet</span></a>
+              <a href="https://zoom-fones.com.au/book"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10H4V6z"/><path d="M2 19h20l-1.5 2h-17z"/></svg><span>MacBook</span></a>
+              <a href="https://zoom-fones.com.au/book"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 19h20"/></svg><span>Laptop</span></a>
+              <a href="https://zoom-fones.com.au/book"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="15" x2="12" y2="20"/></svg><span>Desktop PC</span></a>
+              <a href="https://zoom-fones.com.au/book"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M9 17v3a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-3"/></svg><span>Smartwatch</span></a>
+              <a href="https://zoom-fones.com.au/book"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="9" rx="4"/><line x1="7" y1="12" x2="7" y2="12.5"/><line x1="4.5" y1="14.5" x2="9.5" y2="14.5" transform="rotate(90 7 14.5)"/><circle cx="17" cy="11.5" r=".6"/><circle cx="17" cy="14" r=".6"/></svg><span>Console</span></a>
+          </div>
+    <p class="q4-note">No account, no waiting. You see the price before you book, and you pay in store.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap say">
+    <div>
+      <p><span class="big">30 min</span><span class="tag">Typical repair</span></p>
+      <p class="prose">Surgical-grade device repair across our Sydney stores. Transparent pricing, genuine parts, real warranty, and same-day turnaround on most repairs.</p>
+    </div>
+    <ul class="facts">
+      <li>Google rating <b>4.9★</b></li>
+      <li>Sydney stores <b>2</b></li>
+      <li>Warranty on the part we fit <b>12 months</b></li>
+    </ul>
+  </div>
+</section>
+
+<div class="tiles">
+  <section id="quote" class="tile">
+    <img src="assets/img/stores/melrose-park-technician-960.webp" srcset="assets/img/stores/melrose-park-technician-480.webp 480w, assets/img/stores/melrose-park-technician-960.webp 960w" sizes="(max-width:680px) 100vw, 50vw" width="960" height="1440" alt="ZoomFones technician working under a microscope at the Melrose Park repair bench" loading="lazy" decoding="async">    <div class="cap">
+      <h2>Instant Quote &amp; Booking Wizard</h2>
+      <p>Pick your nearest store and get your price in under a minute — no account, no waiting.</p>
+      <div class="gos">
+        <a class="go" href="https://zoom-fones.com.au/book?store=leppington">Leppington</a><a class="go" href="https://zoom-fones.com.au/book?store=melrose-park">Melrose Park</a>      </div>
+      <small>Leppington: open until 8pm today, 0490 803 024 · Melrose Park: open until 9pm today, 0494 527 820</small>
+    </div>
+  </section>
+  <section class="tile">
+    <img src="assets/img/stores/melrose-park-board-repair-960.webp" srcset="assets/img/stores/melrose-park-board-repair-480.webp 480w, assets/img/stores/melrose-park-board-repair-960.webp 960w" sizes="(max-width:680px) 100vw, 50vw" width="960" height="1440" alt="Micro-soldering a phone logic board at ZoomFones Melrose Park" loading="lazy" decoding="async">    <div class="cap">
+      <h2>Find your price</h2>
+      <p>Search any model and see our repair prices, including parts, labour and warranty — no surprises at the counter.</p>
+      <div class="gos"><a class="go" href="https://zoom-fones.com.au/prices">View the Full Price List</a></div>
+    </div>
+  </section>
+</div>
+
+<section class="sec" style="padding-top:clamp(40px,5vw,64px)">
+  <div class="wrap">
+    <div class="px">
+      <div><b><small>from</small>$129</b><span>iPhone 15 Screen Replacement</span></div>
+      <div><b><small>from</small>$89</b><span>Galaxy S23 Battery Replacement</span></div>
+      <div><b><small>from</small>$179</b><span>iPad Air Screen Replacement</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <h2>Repair Services Hub</h2>
+      <div>
+        <p class="prose">Transparent pricing, certified technicians, and a real warranty on every repair.</p>
+        <a href="https://zoom-fones.com.au/prices" class="go">See all services</a>
+      </div>
+    </div>
+    <div class="svcs">
+              <a class="svc" href="https://zoom-fones.com.au/screen-repair">
+          <h3>Screen Replacement</h3>
+          <p>OEM-grade OLED &amp; LCD screens for phones, tablets and smartwatches.</p>
+          <span class="meta"><b><small>from</small>$129</b><span>~30 min</span></span>
+        </a>
+              <a class="svc" href="https://zoom-fones.com.au/battery-replacement">
+          <h3>Battery Replacement</h3>
+          <p>Restore full-day battery life with genuine cells and health calibration.</p>
+          <span class="meta"><b><small>from</small>$89</b><span>~30 min</span></span>
+        </a>
+              <a class="svc" href="https://zoom-fones.com.au/back-glass-repair">
+          <h3>Back Glass Repair</h3>
+          <p>Cracked rear glass replaced and re-sealed to factory finish.</p>
+          <span class="meta"><b><small>from</small>$99</b><span>~30 min</span></span>
+        </a>
+              <a class="svc" href="https://zoom-fones.com.au/charging-port-repair">
+          <h3>Charging Port Fix</h3>
+          <p>USB-C and Lightning port repair for reliable charging.</p>
+          <span class="meta"><b><small>from</small>$79</b><span>~30 min</span></span>
+        </a>
+              <a class="svc" href="https://zoom-fones.com.au/advanced-board-repair">
+          <h3>Water Damage Recovery</h3>
+          <p>Ultrasonic board cleaning and corrosion repair for liquid damage.</p>
+          <span class="meta"><b class="q">Get a quote</b><span>~1–3 days</span></span>
+        </a>
+              <a class="svc" href="https://zoom-fones.com.au/camera-repair">
+          <h3>Camera Repair</h3>
+          <p>Front and rear camera module replacement and lens repair.</p>
+          <span class="meta"><b><small>from</small>$69</b><span>~30 min</span></span>
+        </a>
+          </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <h2>Repairs by device</h2>
+    <nav class="rail" aria-label="Devices">
+              <a href="https://zoom-fones.com.au/iphone-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span>iPhone Repair</span></a>
+              <a href="https://zoom-fones.com.au/samsung-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span>Samsung Repair</span></a>
+              <a href="https://zoom-fones.com.au/google-pixel-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span>Google Pixel Repair</span></a>
+              <a href="https://zoom-fones.com.au/ipad-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><line x1="11" y1="18.5" x2="13" y2="18.5"/></svg><span>iPad Repair</span></a>
+              <a href="https://zoom-fones.com.au/tablet-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2.5"/><line x1="11" y1="18.5" x2="13" y2="18.5"/></svg><span>Tablet Repair</span></a>
+              <a href="https://zoom-fones.com.au/macbook-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10H4V6z"/><path d="M2 19h20l-1.5 2h-17z"/></svg><span>MacBook Repair</span></a>
+              <a href="https://zoom-fones.com.au/apple-watch-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M9 17v3a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-3"/></svg><span>Apple Watch Repair</span></a>
+              <a href="https://zoom-fones.com.au/laptop-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M2 19h20"/></svg><span>Laptop Repair</span></a>
+              <a href="https://zoom-fones.com.au/desktop-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="15" x2="12" y2="20"/></svg><span>Desktop PC Repair</span></a>
+              <a href="https://zoom-fones.com.au/gaming-pc-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="20" height="9" rx="4"/><line x1="7" y1="12" x2="7" y2="12.5"/><line x1="4.5" y1="14.5" x2="9.5" y2="14.5" transform="rotate(90 7 14.5)"/><circle cx="17" cy="11.5" r=".6"/><circle cx="17" cy="14" r=".6"/></svg><span>Gaming PC Repair</span></a>
+              <a href="https://zoom-fones.com.au/playstation-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 9v6l2-1V8z"/></svg><span>PlayStation Repair</span></a>
+              <a href="https://zoom-fones.com.au/xbox-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 7l10 10M17 7L7 17"/></svg><span>Xbox Repair</span></a>
+              <a href="https://zoom-fones.com.au/nintendo-switch-repair"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="6" height="18" rx="2.5"/><rect x="14" y="3" width="6" height="18" rx="2.5"/><circle cx="7" cy="8" r="1"/></svg><span>Nintendo Switch Repair</span></a>
+              <a href="https://zoom-fones.com.au/device-guide"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Identify Your Device</span></a>
+          </nav>
+  </div>
+</section>
+
+<section class="tile wide">
+  <img src="assets/img/stores/melrose-park-shop-1-960.webp" srcset="assets/img/stores/melrose-park-shop-1-480.webp 480w, assets/img/stores/melrose-park-shop-1-960.webp 960w" sizes="100vw" width="960" height="640" alt="ZoomFones Melrose Park store front with its red neon sign" loading="lazy" decoding="async">  <div class="cap">
+    <h2>Three Sydney locations</h2>
+    <p>Leppington and Melrose Park are open now — Drummoyne opens 12 December 2026.</p>
+  </div>
+</section>
+<section class="sec" style="padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(40px,5vw,64px)">
+  <div class="wrap stores">
+          <article>
+        <span class="status">Open until 8pm today</span>
+        <h3>Leppington</h3>
+        <p>108 Ingleburn Road, Leppington NSW 2179<br><a href="tel:0490803024">0490 803 024</a></p>
+        <div class="gos"><a class="go" href="https://zoom-fones.com.au/leppington">Store details</a><a class="go" href="https://www.google.com/maps/place/?q=place_id:ChIJh0nZrsntEmsRXzmP_i_94Gw">Directions</a></div>
+      </article>
+          <article>
+        <span class="status">Open until 9pm today</span>
+        <h3>Melrose Park</h3>
+        <p>33 Hope Street, Melrose Park NSW 2114<br><a href="tel:0494527820">0494 527 820</a></p>
+        <div class="gos"><a class="go" href="https://zoom-fones.com.au/melrose-park">Store details</a><a class="go" href="https://www.google.com/maps/place/?q=place_id:ChIJm-fdEgKlEmsRKMCC6tPkJ90">Directions</a></div>
+      </article>
+          <article>
+        <span class="status">Opening 12 December 2026</span>
+        <h3>Drummoyne</h3>
+        <p>Kiosk 12, Birkenhead Point Outlet Centre, 19 Roseby Street, Drummoyne NSW 2047<br><a href="tel:0494525095">0494 525 095</a></p>
+        <div class="gos"><a class="go" href="https://zoom-fones.com.au/drummoyne">Store details</a><a class="go" href="https://maps.app.goo.gl/VWrvNA5PVXpc61ET8">Directions</a></div>
+      </article>
+      </div>
+</section>
+<div class="maps">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3309.1852831548536!2d150.80633029999998!3d-33.9620769!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12edc9aed94987%3A0x6ce0fd2ffe8f395f!2sZoomFones%20Leppington!5e0!3m2!1sen!2sau!4v1794101558789!5m2!1sen!2sau" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Map to ZoomFones Leppington"></iframe>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3314.9755513917457!2d151.0705433!3d-33.812944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12a50212dde79b%3A0xdd27e4d3ea82c028!2sZoomFones%20Melrose%20Park!5e0!3m2!1sen!2sau!4v1794101523514!5m2!1sen!2sau" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Map to ZoomFones Melrose Park"></iframe>
+  </div>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Trusted by Sydney</h2>
+    <p class="rating"><b>4.9★</b> from 1,200+ Google reviews</p>
+    <div class="revs" tabindex="0" aria-label="Customer reviews">
+              <blockquote>&ldquo;Great customer service, honest advice, and very reasonable prices. They fixed my phone in no time and the quality of the work was excellent. Hard to find reliable places like this these days. Will definitely be coming back.&rdquo;<footer><b>Luis Mismit</b> · Leppington</footer></blockquote>
+              <blockquote>&ldquo;Great quality phone cases and excellent customer service. The staff were friendly, helpful, and made it easy to find exactly what I was looking for. The case fits perfectly and feels durable while still looking stylish. I’m very happy with my purchase and would definitely recommend this shop to anyone looking for a quality phone case.&rdquo;<footer><b>Catherine Sarkis</b> · Leppington</footer></blockquote>
+              <blockquote>&ldquo;Great business! Had an issue with my charging port, they inspected it, cleaned it out and fixed the issue. Offered to pay for the service but staff insisted it was free of charge. Thanks again.&rdquo;<footer><b>Joel Bartley</b> · Leppington</footer></blockquote>
+              <blockquote>&ldquo;Best service. I can&#039;t thank him enough for fixing my phone on such short notice and staying open for me. Managed to fix my phone screen within 10 minutes. Really appreciate it again.&rdquo;<footer><b>Rania Matti</b> · Leppington</footer></blockquote>
+              <blockquote>&ldquo;I rocked up with my Samsung galaxy s23 that had a losing battle with a concrete floor. ZoomFones applied a new back which was in stock. Zero fuss. Quality job while I waited. Recommended.&rdquo;<footer><b>Phil Greer</b> · Leppington</footer></blockquote>
+              <blockquote>&ldquo;Brilliant service, highly recommend ZoomFones! If you want an efficient phone shop you can actually trust, look no further than ZoomFones in Melrose Park. Their tech knowledge is fantastic, the turnaround is fast, and they really look after their customers with great prices and honest service. A hidden gem!&rdquo;<footer><b>Maryanne Moore</b> · Melrose Park</footer></blockquote>
+              <blockquote>&ldquo;This shop is a fantastic I got a problem with my iPhone 15 pro max I went there I could fixed for a really good price thanks guys.&rdquo;<footer><b>Elias galvis</b> · Melrose Park</footer></blockquote>
+              <blockquote>&ldquo;I got a screen protector fitted here and had a great experience! The staff were so kind, friendly, and helpful. Highly recommend!&rdquo;<footer><b>Supitcha D.</b> · Melrose Park</footer></blockquote>
+              <blockquote>&ldquo;Great service and friendly staff. Will definitely be back.&rdquo;<footer><b>Danny Su</b> · Melrose Park</footer></blockquote>
+              <blockquote>&ldquo;Great experience! I bought a used iPad from this shop and it was in very clean condition, works perfectly, and the price was really good. The battery percentage was on 💯 and after two weeks of using for shop music is still a 💯….Friendly service and great value. Highly recommended!&rdquo;<footer><b>Nas Ammar</b> · Melrose Park</footer></blockquote>
+              <blockquote>&ldquo;My screen was faulty, Dani &amp; Sam looked after me replaced the screen &amp; now everything works perfect great customer service from both boys&rdquo;<footer><b>Zaatar Baladi</b> · Melrose Park</footer></blockquote>
+              <blockquote>&ldquo;After googling where I can get my phone repaired near West Ryde google recommended this place and it came back with one of the lowest prices available to fix my iPhone 15 pro Max both front and back screens with OLED display. Sam fixed it within 45 minutes and it&#039;s been amazing Service much better Price and Service than dr ballu In Parramatta, which used to fix all my phone and laptops. moving forward only using these guys!&rdquo;<footer><b>Robbie Woolley</b> · Melrose Park</footer></blockquote>
+              <blockquote>&ldquo;Amazing service from the boys they fixed my ipad within 30mins gave me a reasonable price &amp; looked after me with a case &amp; protector. Highly recommend visiting this shop lots of accessories for different phones/tabs&rdquo;<footer><b>Dani Yousif</b> · Melrose Park</footer></blockquote>
+              <blockquote>&ldquo;Amazing experience. The most experienced expert you can meet in Sydney with reasonable pricing. Recommended to every electronics that needs to be checked up.&rdquo;<footer><b>임재욱</b> · Leppington</footer></blockquote>
+          </div>
+  </div>
+</section>
+
+<div class="tiles">
+  <div class="tile" style="justify-content:flex-end">
+    <img src="assets/img/stores/melrose-park-phone-repair-960.webp" srcset="assets/img/stores/melrose-park-phone-repair-480.webp 480w, assets/img/stores/melrose-park-phone-repair-960.webp 960w" sizes="(max-width:680px) 100vw, 50vw" width="960" height="1440" alt="Technician opening a smartphone on the repair mat at ZoomFones Melrose Park" loading="lazy" decoding="async">    <div class="cap"><h2>Repairs done properly</h2></div>
+  </div>
+  <div class="why">
+    <div><h3>30-minute turnaround</h3><p class="prose">Most phone screen and battery repairs are done while you wait.</p><a class="go" href="https://zoom-fones.com.au/book">Learn more</a></div>
+    <div><h3>Genuine parts</h3><p class="prose">OEM-grade and genuine service parts, clearly labelled in your quote.</p><a class="go" href="https://zoom-fones.com.au/faq">Learn more</a></div>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap guide">
+    <h2>What to look for in a phone repair shop</h2>
+    <p class="prose">Searching for phone repairs near me or a cell phone fix near me? Distance is a start, but it is not the whole answer. The right mobile phone repair shop explains the fault, names the part it is quoting, gives you the full price before work starts, and puts the warranty in writing.</p>
+    <p class="prose">That is the standard every ZoomFones store holds to. Tell us your exact model and what is actually happening &mdash; "the screen lights up but does not respond" is more useful than "it is broken" &mdash; and we will confirm the diagnosis, the price and your collection time before you approve anything.</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>Frequently Asked</h2>
+      <a href="https://zoom-fones.com.au/faq" class="go" style="margin-top:14px">See all FAQs</a>
+    </div>
+    <div class="faq">
+              <details><summary>How long does a typical repair take?</summary><p>Most phone screen and battery repairs are completed in under 30 minutes. More complex jobs like water damage or motherboard repair may take 1 to 3 days. Your exact turnaround is confirmed in your instant quote.</p></details>
+              <details><summary>What warranty comes with my repair?</summary><p>Every repair includes a 12-month warranty on the part we fit and the labour to fit it. If the same issue recurs within the warranty period, we fix it free. Water damage and board-level repair are quoted on inspection and can&#039;t carry a fixed warranty term. See our full warranty and returns policy for the complete terms.</p></details>
+              <details><summary>How do I find out which iPhone I have?</summary><p>Go to Settings, General, About, Model Name. On older models the model number is printed on the back or in the SIM tray. See our device guide for step-by-step instructions for iPhone, Samsung, iPad and MacBook.</p></details>
+              <details><summary>Do you use genuine parts?</summary><p>We use OEM-grade and genuine parts sourced from certified suppliers. For Apple devices we offer genuine Apple service parts where available, clearly labelled in your quote.</p></details>
+              <details><summary>Will I lose my data during a repair?</summary><p>No. Screen, battery, and most hardware repairs don&#039;t touch your data. For motherboard or water-damage repairs we recommend a backup first, and we offer professional data recovery if needed.</p></details>
+              <details><summary>Can I book online and get a discount?</summary><p>Yes. When you book online, our system compares every qualifying offer and automatically applies the one that saves you the most. Only one offer applies per transaction, so discounts never stack. The applied offer and any offers held back are shown on your quote and your booking confirmation.</p></details>
+          </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div>
+      <h2>Ready when you are.</h2>
+      <p class="prose">Get an instant quote online, or walk into either store — no appointment needed.</p>
+    </div>
+    <a href="https://zoom-fones.com.au/book" class="go">Get an Instant Quote</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+              <div>
+          <b>Leppington</b>
+          <a href="tel:0490803024">0490 803 024</a><br>
+          Open until 8pm today<br>
+          <a href="https://zoom-fones.com.au/leppington">108 Ingleburn Road, Leppington NSW 2179</a>
+        </div>
+              <div>
+          <b>Melrose Park</b>
+          <a href="tel:0494527820">0494 527 820</a><br>
+          Open until 9pm today<br>
+          <a href="https://zoom-fones.com.au/melrose-park">33 Hope Street, Melrose Park NSW 2114</a>
+        </div>
+              <div>
+          <b>Drummoyne</b>
+          <a href="tel:0494525095">0494 525 095</a><br>
+          Opening 12 December 2026<br>
+          <a href="https://zoom-fones.com.au/drummoyne">Kiosk 12, Birkenhead Point Outlet Centre, 19 Roseby Street, Drummoyne NSW 2047</a>
+        </div>
+            <div>
+        <b>ZoomFones</b>
+        <ul>
+                      <li><a href="https://zoom-fones.com.au/about">About</a></li>
+                      <li><a href="https://zoom-fones.com.au/contact">Contact</a></li>
+                      <li><a href="https://zoom-fones.com.au/prices">Repair Prices</a></li>
+                      <li><a href="https://zoom-fones.com.au/promotions">Promotions &amp; Offers</a></li>
+                      <li><a href="https://zoom-fones.com.au/price-match">Price Match Guarantee</a></li>
+                      <li><a href="https://zoom-fones.com.au/warranty">Warranty &amp; Returns</a></li>
+                      <li><a href="https://zoom-fones.com.au/faq">FAQ</a></li>
+                      <li><a href="https://zoom-fones.com.au/track-my-repair">Track My Repair</a></li>
+                  </ul>
+      </div>
+    </div>
+    <p class="legal">ZoomFones · ABN 95 153 461 593 · Repairing phones, tablets and computers in Sydney since 2011.</p>
+  </div>
+</footer>
+</body>
+</html>
